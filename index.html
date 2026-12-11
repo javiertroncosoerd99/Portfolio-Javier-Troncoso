@@ -57,13 +57,13 @@ const davisMedia=[
 {file:'davis-equipo.jpg',caption:['Alongside my fellow protocol team members at the Davis Cup Finals','Junto a mis compañeros del equipo de protocolo en las finales de la Copa Davis']},
 {file:'davis-celebracion.jpg',caption:['Final celebration · Málaga 2022','Celebración final · Málaga 2022']}
 ];
-function davisGallery(portraitOnly=false){return `<div class="arcos-gallery davis-gallery ${portraitOnly?'arcos-single':''}">${(portraitOnly?[davisMedia[1]]:davisMedia).map(m=>`<figure hidden><img src="${m.file}" alt="${m.caption[idx()]}" loading="lazy" decoding="async" onload="this.parentElement.hidden=false"><figcaption>${m.caption[idx()]}</figcaption></figure>`).join('')}</div>`;}
+function davisGallery(portraitOnly=false){return `<div class="arcos-gallery davis-gallery ${portraitOnly?'arcos-single':''}">${(portraitOnly?[davisMedia[1]]:davisMedia).map(m=>`<figure><img src="${m.file}" alt="${m.caption[idx()]}" loading="eager" decoding="async"><figcaption>${m.caption[idx()]}</figcaption></figure>`).join('')}</div>`;}
 const luxuryMedia=[
 {file:'luxury-recepcion.jpg',caption:['Guest reception and red carpet · Luxury Advertising Awards 2022','Recepción de invitados y alfombra roja · Luxury Advertising Awards 2022']},
 {file:'luxury-gala.jpg',caption:['Awards ceremony · 10th anniversary edition','Ceremonia de entrega de premios · Décimo aniversario']},
 {file:'luxury-equipo.jpg',caption:['The event support team at the photocall','El equipo de apoyo al evento en el photocall']}
 ];
-function luxuryGallery(){return `<div class="arcos-gallery">${luxuryMedia.map(m=>`<figure hidden><img src="${m.file}" alt="${m.caption[idx()]}" loading="lazy" decoding="async" onload="this.parentElement.hidden=false"><figcaption>${m.caption[idx()]}</figcaption></figure>`).join('')}</div>`;}
+function luxuryGallery(){return `<div class="arcos-gallery">${luxuryMedia.map(m=>`<figure><img src="${m.file}" alt="${m.caption[idx()]}" loading="eager" decoding="async"><figcaption>${m.caption[idx()]}</figcaption></figure>`).join('')}</div>`;}
 function officialArchive(p){const archive={luxury:{url:'https://luxuryawards.es/10a-edicion/',label:['Official event archive','Archivo oficial del evento']},hotel:{url:'https://www.marriott.com/es/hotels/grxpa-hotel-palacio-de-santa-paula-autograph-collection/photos/',label:['Official venue gallery · illustrative imagery','Galería oficial del hotel · imágenes de referencia']}}[p.id];return archive?`<p class="archive-link"><a href="${archive.url}" target="_blank" rel="noopener noreferrer">${archive.label[idx()]} ↗</a></p>`:'';}
 function projectArtwork(p){return artwork(p.art)+(p.id==='arcos'?'<img class="arcos-cover" src="arcos-recinto.jpg?v=19e1d944" alt="" hidden decoding="async" onload="this.hidden=false">':p.id==='davis'?'<img class="arcos-cover" src="davis-pabellon.jpg" alt="" hidden decoding="async" onload="this.hidden=false">':p.id==='luxury'?'<img class="arcos-cover" src="luxury-recepcion.jpg" alt="" hidden decoding="async" onload="this.hidden=false">':'');}
 
