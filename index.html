@@ -54,6 +54,7 @@ function arcosGallery(onlyCover=false){return `<div class="arcos-gallery ${onlyC
 const davisMedia=[
 {file:'davis-pabellon.jpg',caption:['Davis Cup Finals 2022 · View of the arena','Finales de la Copa Davis 2022 · Vista del pabellón']},
 {file:'davis-retrato.jpg',caption:['A moment at the Martín Carpena during the Finals','Un momento en el Martín Carpena durante las finales']},
+{file:'davis-equipo.jpg',caption:['Alongside my fellow protocol team members at the Davis Cup Finals','Junto a mis compañeros del equipo de protocolo en las finales de la Copa Davis']},
 {file:'davis-celebracion.jpg',caption:['Final celebration · Málaga 2022','Celebración final · Málaga 2022']}
 ];
 function davisGallery(portraitOnly=false){return `<div class="arcos-gallery davis-gallery ${portraitOnly?'arcos-single':''}">${(portraitOnly?[davisMedia[1]]:davisMedia).map(m=>`<figure hidden><img src="${m.file}" alt="${m.caption[idx()]}" loading="lazy" decoding="async" onload="this.parentElement.hidden=false"><figcaption>${m.caption[idx()]}</figcaption></figure>`).join('')}</div>`;}
